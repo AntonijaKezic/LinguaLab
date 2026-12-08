@@ -1,3 +1,0 @@
-Ime: tonka
-Prezime: kezic
-Bodovi: 33
