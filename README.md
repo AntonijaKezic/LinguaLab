@@ -1,64 +1,74 @@
 # LinguaLab
 
-LinguaLab je Python aplikacija za izradu, provedbu i praćenje edukativnih zadataka iz jezične svjesnosti. Namijenjena je kao pomoćni alat u logopedskom radu.
+**LinguaLab** is an educational web application for practicing and assessing phonological awareness through interactive language exercises.
 
-Obuhvaća tri područja: rimovanje, slogovnu i fonemsku svjesnost.
+🌐 **[Try LinguaLab](https://lingualab.streamlit.app/)**
 
-> LinguaLab je edukativni prototip i ne zamjenjuje stručnu logopedsku procjenu.
+## About the project
 
-## Funkcionalnosti
+LinguaLab provides a simple environment for conducting exercises in phonological awareness, tracking assessment results, and generating reports.
 
-- Evidencija profila ispitanika.
-- 24 ugrađena zadatka u tri područja i tri razine težine.
-- Izrada, uređivanje i ponovno korištenje vlastitih testova.
-- Četiri vrste zadataka: višestruki izbor, upis odgovora, povezivanje parova i otvoreni odgovor.
-- Automatsko bodovanje i ručno vrednovanje otvorenih zadataka.
-- Pohrana rezultata i pregled napretka.
-- Lokalne edukativne preporuke prema rezultatima.
-- Izrada PDF izvještaja.
+The project was developed as a student project and demonstrates the use of Python, Streamlit, SQLite, and automated testing in a practical application.
 
-## Tehnologije
+## Features
 
-Python · Streamlit · SQLite · Pandas · Altair · FastAPI · ReportLab · pytest
+- Interactive exercises in rhyming, syllable awareness, and phonemic awareness
+- Three difficulty levels: beginner, intermediate, and advanced
+- Custom exercise creation and editing
+- Support for multiple task types
+- Automatic scoring and assessment summaries
+- Local rule-based recommendations
+- PDF report generation
+- SQLite database for storing students, exercises, and assessment results
+- Separate FastAPI demonstration API
 
-## Struktura projekta
+## Tech stack
 
-- `app.py` – korisničko sučelje.
-- `database.py` – rad s SQLite bazom.
-- `exercises.py` – ugrađeni zadaci.
-- `scoring.py` – bodovanje zadataka.
-- `recommendations.py` – lokalne edukativne preporuke.
-- `pdf_report.py` – izrada PDF izvještaja.
-- `api.py` – zaseban demonstracijski REST API.
-- `tests/` – automatizirani testovi.
+- **Python**
+- **Streamlit** – web application interface
+- **SQLite** – database
+- **FastAPI** – demonstration API
+- **ReportLab** – PDF report generation
+- **pytest** – automated testing
 
-FastAPI komponenta pokreće se zasebno i nije povezana sa Streamlit sučeljem.
+## Run locally
 
-## Pokretanje
+1. Clone the repository:
 
-Potrebni su Python 3.13 i PowerShell.
+   ```bash
+   git clone https://github.com/AntonijaKezic/LinguaLab.git
+   cd LinguaLab
+   ```
 
-```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-streamlit run app.py
+2. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Start the application:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+## Run tests
+
+```bash
+python -m pytest -q
 ```
 
-## Testiranje
+## Project links
 
-```powershell
-pytest -q
-```
+- **Live application:** https://lingualab.streamlit.app/
+- **GitHub repository:** https://github.com/AntonijaKezic/LinguaLab
 
-## REST API (neobavezno)
+## Note
 
-```powershell
-uvicorn api:app --reload
-```
-
-Dokumentacija: `http://127.0.0.1:8000/docs`
-
-## Ograničenja
-
-Ugrađeni zadaci nisu standardizirani ni klinički validirani. Rezultati služe edukativnom praćenju i ne predstavljaju dijagnostičku procjenu.
+LinguaLab is an educational project and its reports are intended for informational purposes. They do not represent a clinical diagnosis or professional assessment.
