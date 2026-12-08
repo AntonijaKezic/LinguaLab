@@ -24,32 +24,60 @@ MUTED = colors.HexColor("#55677A")
 LINE = colors.HexColor("#D5DDE6")
 
 
-def _register_font():
-    if "LinguaLab" in pdfmetrics.getRegisteredFontNames():
-        return
 
-    candidates = [
+def _register_font():
+    import os
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
+    regular_candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
-        "C:/Windows/Fonts/arial.ttf",
+        "fonts/DejaVuSans.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
     ]
 
     bold_candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
+        "fonts/DejaVuSans-Bold.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf",
     ]
 
-    regular = next((p for p in candidates if Path(p).exists()), None)
-    bold = next((p for p in bold_candidates if Path(p).exists()), None)
+    regular_path = next(
+        (path for path in regular_candidates if os.path.isfile(path)),
+        None,
+    )
 
-    if regular:
-        pdfmetrics.registerFont(TTFont("LinguaLab", regular))
-        pdfmetrics.registerFont(TTFont("LinguaLab-Bold", bold or regular))
-    else:
+    bold_path = next(
+        (path for path in bold_candidates if os.path.isfile(path)),
+        None,
+    )
+
+    if regular_path is None:
         raise FileNotFoundError(
-            "Nije pronađen font za PDF. Provjerite instalaciju Arial fonta."
+            "Nije pronađen font DejaVuSans. "
+            "Provjerite instalaciju fonts-dejavu-core."
         )
+
+    if bold_path is None:
+        bold_path = regular_path
+
+    if "LinguaLab" not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(
+            TTFont("LinguaLab", regular_path)
+        )
+
+    if "LinguaLab-Bold" not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(
+            TTFont("LinguaLab-Bold", bold_path)
+        )
+
+    pdfmetrics.registerFontFamily(
+        "LinguaLab",
+        normal="LinguaLab",
+        bold="LinguaLab-Bold",
+        italic="LinguaLab",
+        boldItalic="LinguaLab-Bold",
+    )
 
 
 def _date(value):
