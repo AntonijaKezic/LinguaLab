@@ -16,7 +16,6 @@ env/
 # Secrets
 .env
 .env.*
-!.env.example
 .streamlit/secrets.toml
 
 # Local database
