@@ -11,7 +11,7 @@ from database import (
 )
 from exercises import get_tasks, LEVELS, CATEGORY_ORDER
 from scoring import score_answers
-from ai_feedback import generate_local_recommendations
+from recommendations import generate_local_recommendations
 from pdf_report import student_report_to_pdf
 
 st.set_page_config(
@@ -102,28 +102,134 @@ div[data-baseweb="select"]>div:focus-within,div[data-baseweb="input"]>div:focus-
 .ll-fb-miss .ll-fb-title{color:#8A5A12}
 
 
+/* O aplikaciji – dosljedna hijerarhija i razmaci */
 
-/* O aplikaciji: ponovljivi obrasci, jasna hijerarhija i grupiranje sadržaja */
-.ll-about-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
-border-radius:10px;background:var(--teal-soft);color:#0F5E4F;font-weight:800;font-family:'Manrope',sans-serif;margin-bottom:12px}
-.ll-about-title{font-family:'Manrope',sans-serif;font-size:1.08rem;font-weight:800;color:var(--navy);margin-bottom:6px}
-.ll-about-summary{font-weight:600;color:var(--ink);line-height:1.45;margin:0 0 8px}
-.ll-about-step{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.ll-about-step:last-child{border-bottom:0}
-.ll-about-step>span{display:flex;align-items:center;justify-content:center;flex:0 0 28px;height:28px;
-border-radius:50%;background:var(--teal-soft);color:#0F5E4F;font-weight:800}
-.ll-about-step b{display:block;color:var(--navy)}
-.ll-about-step small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
-.ll-about-principle{padding:9px 0;border-bottom:1px solid var(--line)}
-.ll-about-principle:last-child{border-bottom:0}
-.ll-about-principle b{color:var(--navy)}
-.ll-about-principle p{margin:3px 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}
-.ll-about-crap{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.ll-about-crap:last-child{border-bottom:0}
-.ll-about-crap>span{display:flex;align-items:center;justify-content:center;flex:0 0 32px;height:32px;
-border-radius:9px;background:var(--navy);color:#fff;font-weight:800;font-family:'Manrope',sans-serif}
-.ll-about-crap b{color:var(--navy)}
-.ll-about-crap p{margin:3px 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.ll-about-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.ll-about-title {
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ll-about-summary {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Koraci i popisi */
+
+.ll-about-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ll-about-step:last-child,
+.ll-about-principle:last-child,
+.ll-about-crap:last-child {
+    border-bottom: 0;
+}
+
+.ll-about-step > span {
+    display: flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.ll-about-step b,
+.ll-about-principle b,
+.ll-about-crap b {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.ll-about-step small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+/* Načela dizajna interakcije */
+
+.ll-about-principle {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ll-about-principle p,
+.ll-about-crap p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* CRAP načela */
+
+.ll-about-crap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ll-about-crap > span {
+    display: flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Prilagodba manjim ekranima */
+
+@media (max-width: 640px) {
+    .ll-about-step,
+    .ll-about-crap {
+        gap: 9px;
+    }
+
+    .ll-about-title {
+        font-size: 1rem;
+    }
+
+    .ll-about-principle p,
+    .ll-about-crap p {
+        font-size: 0.86rem;
+    }
+}
+
 
 /* Preporuke: jasna hijerarhija, ponavljanje kartica, poravnanje i blizina */
 .ll-rec-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 12px;box-shadow:0 2px 7px rgba(29,43,58,.035)}
@@ -197,6 +303,44 @@ def report_download(student, key):
         file_name=f"LinguaLab_{safe}.pdf",
         mime="application/pdf",
     )
+
+
+def current_assessment_download(student_id, session_id):
+    """Preuzima PDF izvještaj samo za upravo završeno ispitivanje."""
+    students = list_students()
+    student = next(
+        (s for s in students if s["id"] == student_id),
+        None
+    )
+
+    detail = get_assessment_detail(session_id)
+
+    if not student or not detail:
+        st.error("Nije moguće pronaći podatke ispitivanja.")
+        return
+
+    data = student_report_to_pdf(
+        student,
+        [detail["session"]],
+        [detail],
+        single_session=True
+    )
+
+    safe = "".join(
+        c if c.isalnum() else "_"
+        for c in f"{student['last_name']}_{student['first_name']}"
+    )
+
+    st.download_button(
+        "Preuzmi PDF izvještaj ovog ispitivanja",
+        data=data,
+        file_name=f"LinguaLab_{safe}_ispitivanje_{session_id}.pdf",
+        mime="application/pdf",
+        key=f"current_report_{session_id}",
+        width="stretch",
+        type="primary"
+    )
+
 
 def show_chart(chart):
     chart = chart.configure(background="#FFFFFF").configure_view(stroke=None).configure_axis(
@@ -343,8 +487,13 @@ def submit_assessment(student_id, tasks_by_category, token):
         return
     result = score_answers(answers, tasks_by_category)
     session_id = save_assessment(student_id, result)
-    st.session_state["result"] = {"data": result, "session_id": session_id, "feedback": None}
-
+    st.session_state["result"] = {
+        "data": result,
+        "session_id": session_id,
+        "student_id": student_id,
+        "feedback": None
+    }
+    
 def load_custom_test_for_edit(test_id):
     loaded = get_custom_test(test_id)
     if not loaded:
@@ -375,7 +524,12 @@ def submit_custom_assessment(student_id, tasks_by_category, token, test_id, test
     session_id = save_assessment(
         student_id, result, custom_test_id=test_id, assessment_label=f"Vlastiti test: {test_title}"
     )
-    st.session_state["result"] = {"data": result, "session_id": session_id, "feedback": None}
+    st.session_state["result"] = {
+        "data": result,
+        "session_id": session_id,
+        "student_id": student_id,
+        "feedback": None
+    }
 
 
 def reset_assessment():
@@ -390,33 +544,79 @@ def toggle_category(category):
         selected.add(category)
     st.session_state["selected_categories"] = [c for c in CATEGORY_ORDER if c in selected]
 
+
 def show_assessment_summary(state):
     result = state["data"]
-    section("Rezultat ispitivanja", "Točnost i objašnjenja prikazani su uz svaki zadatak iznad.")
+
+    section(
+        "Rezultat ispitivanja",
+        "Točnost i objašnjenja prikazani su uz svaki zadatak iznad."
+    )
+
     a, b, c = st.columns(3)
     a.metric("Ostvareni bodovi", f"{result['total_score']} / {result['max_score']}")
     b.metric("Uspješnost", fmt_pct(result["percentage"]))
     c.metric("Broj zadataka", result["max_score"])
+
     with card("c1"):
         section("Rezultat po područjima")
         category_chart([
-            {"category": name, "score": v["score"], "max_score": v["max_score"]}
-            for name, v in result["by_category"].items()
+            {
+                "category": name,
+                "score": value["score"],
+                "max_score": value["max_score"]
+            }
+            for name, value in result["by_category"].items()
         ])
+
     if state["feedback"] is None:
         state["feedback_variant"] = 0
-        state["feedback"] = generate_local_recommendations(result["by_category"], variant=0)
+        state["feedback"] = generate_local_recommendations(
+            result["by_category"], variant=0
+        )
+
     with card("c2"):
-        section("Preporuke za vježbanje", "Lokalni prijedlozi aktivnosti prema rezultatu svakog područja.")
-        render_recommendation_cards(state["feedback"], f"new-{state['session_id']}")
-        if st.button("Prikaži drugi prijedlog", key=f"regenerate_new_{state['session_id']}", width="stretch"):
-            state["feedback_variant"] = int(state.get("feedback_variant", 0)) + 1
+        section(
+            "Preporuke za vježbanje",
+            "Lokalni prijedlozi aktivnosti prema rezultatu svakog područja."
+        )
+
+        render_recommendation_cards(
+            state["feedback"],
+            f"new-{state['session_id']}"
+        )
+
+        if st.button(
+            "Prikaži drugi prijedlog",
+            key=f"regenerate_new_{state['session_id']}",
+            width="stretch"
+        ):
+            state["feedback_variant"] = int(
+                state.get("feedback_variant", 0)
+            ) + 1
+
             state["feedback"] = generate_local_recommendations(
-                result["by_category"], variant=state["feedback_variant"]
+                result["by_category"],
+                variant=state["feedback_variant"]
             )
             st.rerun()
+
     st.write("")
-    st.button("Započni novo ispitivanje", type="primary", width="stretch", on_click=reset_assessment)
+
+    current_assessment_download(
+        state["student_id"],
+        state["session_id"]
+    )
+
+    st.write("")
+
+    st.button(
+        "Započni novo ispitivanje",
+        type="primary",
+        width="stretch",
+        on_click=reset_assessment
+    )
+
 
 # ───────────────────────────── Izbornik ─────────────────────────────
 with st.sidebar:

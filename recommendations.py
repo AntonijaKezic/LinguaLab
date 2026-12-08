@@ -89,22 +89,3 @@ def generate_local_recommendations(category_results, variant=0):
         "recommendations": recommendations,
         "variant": int(variant),
     }
-
-
-def deterministic_feedback(category_results):
-    """Tekstualna lokalna verzija za Excel izvještaj."""
-    result = generate_local_recommendations(category_results, variant=0)
-    if not result["recommendations"]:
-        return "Nema dovoljno podataka za preporuku."
-    lines = ["Preporuke za daljnje vježbanje:"]
-    for item in result["recommendations"]:
-        score = item["score"]
-        maximum = item["max_score"]
-        lines.append(f"• {item['category']} ({score:g}/{maximum:g}; {item['percentage']:.1f}%): {item['advice']}")
-    lines.append("Preporuke su edukativne i ne predstavljaju dijagnozu ni stručnu procjenu.")
-    return "\n".join(lines)
-
-
-def generate_feedback(category_results):
-    """Kompatibilnost sa starijim dijelovima aplikacije; nema mrežnih poziva."""
-    return deterministic_feedback(category_results)
